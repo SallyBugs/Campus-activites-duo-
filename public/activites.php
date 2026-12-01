@@ -3,7 +3,7 @@ $titrePage = 'Catalogue';
 $activites = require __DIR__ . '/../src/donnees/demo.php';
 require __DIR__ . '/../src/inclusions/entete.php';
 require_once __DIR__ . '/../src/bdd/connexion.php';
-$sql = "SELECT * FROM activite WHERE date_activite > CURDATE() ORDER BY date_activite ASC;;";
+$sql = "SELECT * FROM activite WHERE date > CURDATE() ORDER BY date ASC;;";
 $requete = $pdo->query($sql);
 $activites = $requete->fetchAll(PDO::FETCH_ASSOC);
 ?>
@@ -15,9 +15,9 @@ $activites = $requete->fetchAll(PDO::FETCH_ASSOC);
             <article class="col-md-6 col-lg-4">
                 <div class="card h-100">
                     <div class="card-body">
-                        <h2 class="h5"> <a href="rencontre.php?id=<?= (int) $valeur['id'] ?>"> <?= ($valeur['titre']) ?></a></h2>
+                        <h2 class="h5"> <a href="rencontre.php?id_activite=<?= (int) $valeur['id_activite'] ?>"> <?= ($valeur['titre']) ?></a></h2>
                         <p><?= ($valeur['description']) ?></p>
-                        <p class="mb-0"><strong><?= date('d/m/Y à H\hi', strtotime($valeur['date_activite'])) ?></strong></p>
+                        <p class="mb-0"><strong><?= date('d/m/Y à H\hi', strtotime($valeur['date'])) ?></strong></p>
                         <p class="mb-0"><?= ($valeur['lieu']) ?> · <?= (int) $valeur['capacite'] ?> places</p>
                     </div>
                 </div>
