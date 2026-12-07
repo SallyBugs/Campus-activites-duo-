@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="fr">
-    <?php
+<?php
 ?>
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -19,8 +20,8 @@
             if (!isset($_SESSION["utilisateur_id"])) { ?>
                 <a href="login.php">Se Connecter </a>
             <?php } else { ?>
-                <a href=deconnexion.php>Deconnexion </a>
+                <a href=../src/traitement/deconnexion.php>Deconnexion </a>
             <?php  } ?>
-            
+
         </nav>
     </header>

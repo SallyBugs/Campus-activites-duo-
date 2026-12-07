@@ -1,4 +1,5 @@
 <?php
+session_start();
 $titrePage = 'Accueil';
 require __DIR__ . '/../src/inclusions/entete.php';
 ?>
