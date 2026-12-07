@@ -26,6 +26,11 @@ if (!password_verify($motDePasse, $utilisateur["mot_de_passe"])) {
     header("Location: ../../public/login.php?erreur=identifiants");
     exit;
 }
+session_regenerate_id(true);
+$_SESSION["utilisateur_id"] = $utilisateur["id"];
+$_SESSION["prenom"] = $utilisateur["prenom"];
+header("Location: ../../public/index.php", true, 303);
+exit;
 
 
 
