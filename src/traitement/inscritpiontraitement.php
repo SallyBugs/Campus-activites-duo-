@@ -18,6 +18,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $sql = "INSERT INTO compte (nom, prenom, email, mdp) VALUES (:nom , :prenom , :email , :mdp)";
             $requete = $pdo->prepare($sql);
             $requete->execute([':nom' => $nom,':prenom' => $prenom, ':email' => $email,':mdp' => $hachage]);
+
+            header("Location: ../../public/login.php") ;
+            exit();
         }
     } else {
         echo "Certains champs ne sont pas renseigné";

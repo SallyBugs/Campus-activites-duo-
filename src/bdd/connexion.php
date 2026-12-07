@@ -1,7 +1,7 @@
 <?php
 
 $serveur = "localhost";
-$nomBDD = "dsy_git_campus";
+$nomBDD = "rke_campus_git";
 $utilisateur = "root";
 $motDePasse = "";
 $dsn = "mysql:host=" . $serveur

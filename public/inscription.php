@@ -17,4 +17,5 @@
 
 <button type="submit"> Envoyer </button>
 
+<p> Vous avez déja un compte ? Connectez vous ici :  <a href="login.php"> Connexion </a> 
 </form>
