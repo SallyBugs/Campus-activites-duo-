@@ -13,7 +13,7 @@ if (!isset($_POST["email"], $_POST["mot_de_passe"])
 }
 $email = trim($_POST["email"]);
 $motDePasse = $_POST["mot_de_passe"];
-$sql = "SELECT id, prenom, mot_de_passe FROM utilisateur 
+$sql = "SELECT id_compte, prenom, mdp FROM compte 
 WHERE email = :email";
 $requete = $pdo->prepare($sql);
 $requete->execute(["email" => $email]);
@@ -22,12 +22,12 @@ if ($utilisateur === false) {
     header("Location: ../../public/login.php?erreur=identifiants");
     exit;
 }
-if (!password_verify($motDePasse, $utilisateur["mot_de_passe"])) {
+if (!password_verify($motDePasse, $utilisateur["mdp"])) {
     header("Location: ../../public/login.php?erreur=identifiants");
     exit;
 }
 session_regenerate_id(true);
-$_SESSION["utilisateur_id"] = $utilisateur["id"];
+$_SESSION["utilisateur_id"] = $utilisateur["id_compte"];
 $_SESSION["prenom"] = $utilisateur["prenom"];
 header("Location: ../../public/index.php", true, 303);
 exit;

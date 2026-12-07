@@ -16,7 +16,7 @@ if (isset($_GET["erreur"]) && $_GET["erreur"] === "identifiants") {
     echo "Email ou mot de passe incorrect.";
 }
 ?>
-<form action="../src/traitement/traitement_login.php" method="post">
+<form action="../src/traitement/login_traitement.php" method="post">
     <label for="email">Email : </label>
     <input type="email" id="email" name="email" required>
     <label for="mot_de_passe">Mot de passe : </label>

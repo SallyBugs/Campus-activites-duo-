@@ -1,9 +1,19 @@
 <?php
+session_start();
+if (!isset($_SESSION["utilisateur_id"])) {
+header("Location: login.php?erreur=connexion_requise");
+exit;
+}
+$prenom = $_SESSION["prenom"];
+echo "Bienvenue " . htmlspecialchars(
+$prenom, ENT_QUOTES, "UTF-8"
+);
+
 $titrePage = 'Catalogue';
 $activites = require __DIR__ . '/../src/donnees/demo.php';
 require __DIR__ . '/../src/inclusions/entete.php';
 require_once __DIR__ . '/../src/bdd/connexion.php';
-$sql = "SELECT * FROM activite WHERE date > CURDATE() ORDER BY date ASC;;";
+$sql = "SELECT * FROM activite WHERE date > CURDATE() ORDER BY date ASC;";
 $requete = $pdo->query($sql);
 $activites = $requete->fetchAll(PDO::FETCH_ASSOC);
 ?>
