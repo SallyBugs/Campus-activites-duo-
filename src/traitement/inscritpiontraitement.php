@@ -11,12 +11,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         if ($nom == "" || $prenom == "" || $email == "" || $mdp == "" || $confirmation == "") {
             echo "Certains champs sont vides";
-        } elseif ($mdp != $confirmation) {
+        } elseif ($mdp !== $confirmation) {
             echo "Les mots de passe ne se correspondent pas";
         } else {
+            $hachage = password_hash($mdp, PASSWORD_DEFAULT);
             $sql = "INSERT INTO compte (nom, prenom, email, mdp) VALUES (:nom , :prenom , :email , :mdp)";
             $requete = $pdo->prepare($sql);
-            $requete->execute([':nom' => $nom,':prenom' => $prenom, ':email' => $email,':mdp' => $mdp]);
+            $requete->execute([':nom' => $nom,':prenom' => $prenom, ':email' => $email,':mdp' => $hachage]);
         }
     } else {
         echo "Certains champs ne sont pas renseigné";
