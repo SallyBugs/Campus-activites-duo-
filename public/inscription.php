@@ -1,4 +1,4 @@
-<form action="inscription.php" method="post">
+<form action="../src/traitement/inscritpiontraitement.php" method="post">
 
 <label for = nom >Nom :</label>
 <input type="text" name="nom" id="nom">
@@ -14,5 +14,7 @@
 
 <label for="confirmation">Confirmation mot de passe :</label>
 <input type="password" name="confirmation" id="confirmation">
+
+<button type="submit"> Envoyer </button>
 
 </form>
