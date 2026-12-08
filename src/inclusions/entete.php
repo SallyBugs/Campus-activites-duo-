@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="fr">
-    <?php
+<?php
 ?>
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -21,6 +22,6 @@
             <?php } else { ?>
                 <a href=../src/traitement/deconnexion.php>Deconnexion </a>
             <?php  } ?>
-            
+
         </nav>
     </header>
