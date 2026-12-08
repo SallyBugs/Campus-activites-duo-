@@ -19,7 +19,7 @@
             if (!isset($_SESSION["utilisateur_id"])) { ?>
                 <a href="login.php">Se Connecter </a>
             <?php } else { ?>
-                <a href=deconnexion.php>Deconnexion </a>
+                <a href=../src/traitement/deconnexion.php>Deconnexion </a>
             <?php  } ?>
             
         </nav>
