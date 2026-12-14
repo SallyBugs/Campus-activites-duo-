@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : 127.0.0.1:3306
--- Généré le : lun. 14 déc. 2026 à 15:25
+-- Généré le : lun. 14 déc. 2026 à 15:30
 -- Version du serveur : 8.4.7
 -- Version de PHP : 8.3.28
 
@@ -42,7 +42,7 @@ CREATE TABLE IF NOT EXISTS `activite` (
   KEY `fk_activite_categorie` (`ref_categorie`),
   KEY `fk_activite_etat` (`ref_etat`),
   KEY `fk_activite_compte` (`ref_compte`)
-) ENGINE=MyISAM AUTO_INCREMENT=15 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_bin;
+) ENGINE=MyISAM AUTO_INCREMENT=17 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_bin;
 
 --
 -- Déchargement des données de la table `activite`
@@ -53,8 +53,9 @@ INSERT INTO `activite` (`id_activite`, `titre`, `description`, `date`, `lieu`, `
 (2, 'Découverte jeux videos', 'Créez un niveau jouable en équipe.', '2026-12-11 16:30:00', 'Salle informatique', 16, 2, 1, 3),
 (3, 'Rencontre avec des anciens', 'Échangez sur les métiers après le BTS.', '2026-12-16 17:00:00', 'Auditorium', 30, 2, 1, 3),
 (4, 'Tournoi du campus', 'Activité passée pour tester le filtre de dates.', '2026-11-29 15:00:00', 'Gymnase', 24, 2, 2, 3),
-(14, 'Tournoi Futsal inter-classes', 'Affrontez les autres promos lors d\'un tournoi de futsal amical en équipes de 5 contre 5. Échauffement à 17h30, début des matchs à 18h.', '2026-12-26 16:15:00', 'Gymnase', 30, 2, 1, 2),
-(11, 'azdza', 'azdad', '2026-12-10 15:48:00', 'azdda', 12, 2, 1, 2);
+(15, 'Tournoi Futsal inter-classes', 'Affrontez les autres promos lors d\'un tournoi de futsal amical en équipes de 5 contre 5. Échauffement à 17h30, début des matchs à 18h.', '2027-03-11 16:29:00', 'Gymnase municipal', 30, 2, 1, 2),
+(11, 'azdza', 'azdad', '2026-12-10 15:48:00', 'azdda', 12, 2, 1, 2),
+(16, 'Soirée Jeux de société & Loup-Garou', 'Venez décompresser après les cours autour de parties de Loup-Garou de Thiercelieux, Uno, Blanc-Manger Coco et Codenames. Boissons et snacks offerts sur place.', '2027-04-09 17:30:00', 'Foyer des étudiants', 25, 8, 1, 2);
 
 -- --------------------------------------------------------
 
@@ -146,13 +147,6 @@ CREATE TABLE IF NOT EXISTS `inscription` (
   PRIMARY KEY (`ref_compte`,`ref_activite`),
   KEY `fk_inscription_activite` (`ref_activite`)
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_bin;
-
---
--- Déchargement des données de la table `inscription`
---
-
-INSERT INTO `inscription` (`ref_compte`, `ref_activite`, `Date_inscription`) VALUES
-(2, 3, '2026-12-14 14:13:23');
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
