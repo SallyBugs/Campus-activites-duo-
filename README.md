@@ -1,38 +1,37 @@
-ceci est une phrase de test pour le tp
-Kaouane Reda Semery Dionys
-Sur 3h de travail il faut ensuite minimum 1h avec lucia mon bb
-Phrase de présentation : Présentation des ateliers et rencontre des étudiants.
-
-
 # Campus activités
 
-Maquette de départ du projet BTS SIO SLAM. Ouvrez le cahier des charges Word situé à côté de ce dossier dans le ZIP.
+Application web de gestion et d'inscription aux activités du campus, réalisée dans le cadre du projet BTS SIO SLAM.
 
-## Lancer la maquette
+**Binôme :** Kaouane Reda & Semery Dionys
 
-1. Extrayez le ZIP. Ouvrez un terminal dans `campus-activites`, le dossier qui contient ce README.
-2. Vérifiez PHP avec `php -v`. Sous Wamp, si la commande est introuvable, utilisez le chemin de `php.exe` indiqué par le professeur.
-3. Lancez `php -S 127.0.0.1:8000 -t public` et laissez le terminal ouvert.
-4. Ouvrez <http://127.0.0.1:8000/> et cliquez sur **Consulter le catalogue**. La maquette affiche trois activités fictives sans base de données. Arrêtez le serveur avec `Ctrl+C`.
+## Présentation
 
-Si le professeur fournit une adresse via Wamp/Apache, utilisez celle-ci avec `public/` comme racine web. Le serveur PHP intégré est réservé aux essais locaux. La feuille Bootstrap 5.3.8 est chargée depuis [jsDelivr](https://getbootstrap.com/docs/5.3/) et nécessite un accès réseau. Le contenu reste consultable sans cette feuille.
+Présentation des ateliers et rencontre des étudiants : la plateforme permet de consulter le catalogue des activités du campus, de filtrer par catégorie ou période, de proposer de nouvelles idées d'activités, de modifier ou supprimer ses propres propositions et de s'inscrire aux événements.
 
-## Passer au catalogue SQL
+## Installation et lancement
 
-1. Démarrez MySQL ou MariaDB. Vérifiez que le PHP utilisé pour lancer le site charge `pdo_mysql` (`php -m`).
-2. Importez `sql/01_activite.sql` avec phpMyAdmin. Si vous avez une base imposée et des droits limités, sélectionnez cette base et importez une copie du script dont les deux instructions `CREATE DATABASE` et `USE` ont été retirées. Ajustez le nom dans la configuration locale.
-3. Copiez `config/connexion.exemple.php` en `config/connexion.local.php`, puis adaptez le nom de la base, le port et vos identifiants. Le fichier local est ignoré par Git. Vérifiez-le avec `git status --ignored` une fois le dépôt créé.
-4. Dans `public/activites.php`, chargez `src/bdd/connexion.php` avec un chemin basé sur `__DIR__`, appelez `connecterBase()` et remplacez les données de démonstration par le résultat de votre requête. La connexion est fournie. Les requêtes et la fiche de détail font partie du travail demandé.
-5. Vérifiez la provenance des données en modifiant provisoirement un titre dans votre base de test, puis rechargez la page. Rétablissez le titre après le test.
+1. Clonez ou extrayez le dépôt dans le répertoire web de votre serveur local (par exemple `wamp64/www/kaouane/CampusKaouaneRedaGit`).
+2. Démarrez Apache et MySQL / MariaDB (via WampServer).
+3. Ouvrez **phpMyAdmin**, créez la base de données (ex. `rke_campus_git`) et importez le script SQL complet situé dans `sql/rke_campus_git.sql`.
+4. Vérifiez ou adaptez les identifiants de connexion à la base de données dans `src/bdd/connexion.php` (ou `config/connexion.local.php` selon votre configuration locale).
+5. Accédez au site depuis votre navigateur à l'adresse : `http://localhost/kaouane/CampusKaouaneRedaGit/public/` (ou lancez `php -S 127.0.0.1:8000 -t public` pour un test local).
 
-## Se repérer
+La feuille de style Bootstrap 5.3 est chargée via CDN (jsDelivr) et nécessite un accès réseau.
+
+## Fonctionnalités principales
+
+* **Authentification :** Inscription, connexion et déconnexion des étudiants avec gestion des sessions (`$_SESSION`).
+* **Catalogue des activités :** Affichage dynamique depuis la base de données avec filtres par catégorie et par période (à venir, passées, toutes).
+* **Détail et inscription :** Consultation de la fiche complète d'une activité, inscription et désinscription en un clic.
+* **Gestion des idées (CRUD) :** Ajout d'une nouvelle activité, modification et suppression réservées uniquement au créateur de l'activité (`ref_compte`).
+
+## Architecture du projet
 
 | Dossier | Rôle |
 |---|---|
-| `public/` | Pages et ressources accessibles au navigateur |
-| `src/` | Inclusions PHP, données de démonstration et connexion PDO |
-| `config/` | Exemple versionné et configuration locale à créer |
-| `sql/` | Script initial, puis scripts d’évolution du binôme |
-| `docs/` | Notes de conception, scénarios de test et suivi des rendus |
-
-Git se lance à la racine de `campus-activites`. Si vous poursuivez dans le dépôt de la première séquence, intégrez cette base dans ce dépôt et vérifiez les différences avant de committer. Si vous partez du ZIP, un membre initialise le dépôt, puis le publie et invite son partenaire. Le partenaire clone le dépôt commun. Consultez la séance Git pour la procédure sur `main`.
+| `public/` | Pages accessibles au navigateur (`index.php`, `activites.php`, `rencontre.php`, `ajouteridee.php`, `modifieruneidee.php`, `login.php`, `inscription.php`) et ressources CSS |
+| `src/bdd/` | Connexion PDO à la base de données (`connexion.php`) |
+| `src/inclusions/` | En-tête et pied de page communs (`entete.php`, `pied.php`) |
+| `src/traitement/` | Scripts de traitement des formulaires (ajout, modification, suppression, inscription, connexion, déconnexion) |
+| `sql/` | Script SQL de création et de peuplement de la base (`rke_campus_git.sql`) |
+| `docs/` | Cahier des charges et suivi du projet |
